@@ -1,0 +1,5 @@
+const C="okuma-6e242258",F=["./", "img/ari.jpg", "img/aslan.jpg", "img/calisma.jpg", "img/camii.jpg", "img/col.jpg", "img/ekran.jpg", "img/fincan.jpg", "img/gece.jpg", "img/goktasi.jpg", "img/kedi.jpg", "img/kitap.jpg", "img/kitaplik.jpg", "img/pazar.jpg", "img/tarla.jpg", "img/tren.jpg", "img/yagmur.jpg", "img/yazma.jpg", "img/yuruyus.jpg", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("okuma-")&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!="GET")return;const f=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(u.origin!=location.origin&&!f)return;
+e.respondWith(caches.match(q.mode=="navigate"?"./":q,{ignoreSearch:!f}).then(r=>r||fetch(q).then(n=>{if(f){const k=n.clone();caches.open("yazi").then(c=>c.put(q,k))}return n})))});
