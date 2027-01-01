@@ -5,7 +5,7 @@ K=os.path.dirname(os.path.abspath(__file__));O=os.path.dirname(K)
 R=lambda f:open(os.path.join(K,f),encoding='utf-8').read()
 nav=lambda go,ico,t,x='':f'<button data-go="{go}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">{ico}</svg>{t}{x}</button>'
 h='''<!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>Seviyeli Arapça okuma</title>
+<html lang="tr" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><title>Seviyeli Arapça okuma</title>
 <meta name="claude:search" content="Türkçe konuşanlar için A2–C1 Arapça ders programı. Her ders beş adımdır: hazırlık, harekesiz metin, kelimeler ve ifadeler, numaralı alıştırmalar, yüzdeli sınav. Kelimeye dokununca hareke, Türkçe anlam ve i‘râb notu açılır. Türkçeden Arapçaya çeviri, karşılıklı konuşma ve serbest konuşma alıştırmaları. Eşleştirme, sütunlara yerleştirme, doğru-yanlış, boşluk doldurma, cümle kurma, harekeleme ve yazma alıştırmaları; seviye testi, dil bilgisi konuları, öğretmene soru sorma, tekrar kartları, âyet ve hadis örnekleri, haber ve çizgi film bağlantıları. Graded Arabic reader and lessons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@300..700&family=Noto+Kufi+Arabic:wght@600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
