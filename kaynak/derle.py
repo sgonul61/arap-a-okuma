@@ -21,7 +21,7 @@ h='''<!DOCTYPE html>
 <script>
 {
 '''
-h=(h+R('data.js')+R('extra.js')+R('gramer.js')+R('links.js')+R('app.js')+'}\n</script></body></html>\n')
+h=(h+R('data.js')+R('extra.js')+R('gramer.js')+R('links.js')+R('tercume.js')+R('app.js')+'}\n</script></body></html>\n')
 
 if len(sys.argv)>1:open(sys.argv[1],'w',encoding='utf-8').write(h)
 def r(a,b,n=1):

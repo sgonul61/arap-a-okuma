@@ -17,7 +17,10 @@ with sync_playwright() as p:
         if 't-'+t['id'] not in ids:bad.append('ders görünmüyor: '+t['id'])
     g.evaluate("location.hash='dil'");g.wait_for_timeout(150);gl=g.evaluate("[...document.querySelectorAll('.gl[data-go^=dil-]')].map(b=>b.dataset.go)")
     g.evaluate("location.hash='konus'");g.wait_for_timeout(150);ks=g.evaluate("[...document.querySelectorAll('[data-go^=k-]')].map(b=>b.dataset.go)")
-    P=['oku','tekrar','kaynaklar','istek','ceviri','soz','dakika','seviye','harekele']+gl+ks+[f'{i}/{s}' for i in ids for s in range(5)]
+    g.evaluate("location.hash='kaynaklar'");g.wait_for_timeout(150);bl=[]
+    for l in('A2','B1','B2','C1'):g.click(f'[data-lv={l}]');g.wait_for_timeout(80);bl+=g.evaluate("[...document.querySelectorAll('[data-go^=b-]')].map(b=>b.dataset.go)")
+    if len(set(bl))<20:bad.append('bağlantı eksik '+str(len(set(bl))))
+    P=['oku','tekrar','kaynaklar','istek','ceviri','soz','dakika','seviye','harekele']+gl+ks+[f'{i}/{s}' for i in ids for s in range(5)]+['metin']+bl
     for h in P:
         g.evaluate('h=>{location.hash=h}',h);g.wait_for_timeout(50)
         if len(g.inner_text('main'))<30:bad.append('boş: '+h)

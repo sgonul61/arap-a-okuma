@@ -23,7 +23,7 @@ for a in sys.argv[2:]:
         if not l.lstrip().startswith('{'):continue
         d=json.loads(l)
         if 'data' not in d:continue
-        o={'id':d['id'],**{k:d['data'][k] for k in('d','j','l','t','a','u','n') if k in d['data']}}
+        o={'id':d['id'],**{k:d['data'][k] for k in('d','j','l','t','a','u','n','o','w','v') if k in d['data']}}
         try:bak(t,o);m[o['id']]=o
         except Exception as e:hata=1;print('ALINMADI',t,d['id'],repr(e)[:200])
     D[t]=sorted(m.values(),key=lambda o:(o.get('d',''),o['id']))
